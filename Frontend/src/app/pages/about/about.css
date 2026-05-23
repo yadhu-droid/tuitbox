@@ -1,0 +1,374 @@
+/* ----------------------------------------------------
+   TuitBox About Us Page — Parent-Centric Styling
+   ---------------------------------------------------- */
+
+.about-wrapper {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* 1. About Hero Section */
+.about-hero {
+  text-align: center;
+  padding: 4rem 0 5rem;
+  position: relative;
+}
+
+.about-tag {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  background: var(--color-primary-glow);
+  color: #6ee7b7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+
+.about-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.about-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* 2. Story Grid */
+.story-section {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  padding: 4rem;
+  border-radius: 24px;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+
+.story-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.story-heading {
+  font-size: 2.2rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.story-desc {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.story-desc.highlight {
+  color: #6ee7b7;
+  border-left: 3px solid var(--accent-parent);
+  padding-left: 1.25rem;
+  font-weight: 500;
+}
+
+/* Before / After Journey Visual */
+.story-visual-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.parent-journey {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.journey-card {
+  width: 200px;
+  padding: 1.75rem 1.25rem;
+  border-radius: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition-smooth);
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+}
+
+.j-before {
+  border-color: rgba(249, 115, 22, 0.2);
+}
+
+.j-before:hover {
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.j-after {
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.j-after:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.j-emoji {
+  font-size: 2rem;
+}
+
+.j-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.j-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.j-list li {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.journey-arrow {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* 3. Impact Metrics */
+.impact-section {
+  padding: 6rem 0;
+}
+
+.text-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.impact-card {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.impact-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-card-hover);
+  border-color: var(--accent-parent-border);
+}
+
+.impact-metric {
+  font-family: var(--font-display);
+  font-size: 3.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.impact-title {
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.impact-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* 4. Values/Promises */
+.values-section {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.value-card {
+  padding: 3rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-parent-border);
+  background: var(--bg-card-hover);
+}
+
+.value-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.02);
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.value-card:hover .value-number {
+  color: rgba(16, 185, 129, 0.06);
+  transform: scale(1.1) translateY(-2px);
+}
+
+.value-title {
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.value-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* CTA reuses home page cta-banner styles, defined globally or in home.css */
+.cta-banner {
+  padding: 6rem 4rem;
+  margin: 4rem 0;
+  text-align: center;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  max-width: 650px;
+}
+
+.cta-desc {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.btn-lg {
+  padding: 0.9rem 2rem;
+  font-size: 1.05rem;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .story-section {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .story-text-box {
+    text-align: center;
+  }
+
+  .story-desc.highlight {
+    text-align: left;
+  }
+
+  .about-title {
+    font-size: 2.8rem;
+  }
+
+  .parent-journey {
+    flex-direction: column;
+  }
+
+  .journey-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .story-section {
+    padding: 2rem 1rem;
+  }
+
+  .cta-banner {
+    padding: 4rem 2rem;
+  }
+
+  .cta-title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,26 @@
+# ----------------------------------------------------
+# TuitBox Root GitIgnore System
+# ----------------------------------------------------
+
+# Node dependencies (ignores globally and within subfolders)
+node_modules/
+**/node_modules/
+Frontend/node_modules/
+
+# Compiled build outputs
+Frontend/dist/
+Frontend/tmp/
+Frontend/out-tsc/
+Frontend/.angular/
+Backend/target/
+
+# IDE, Editor and system configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

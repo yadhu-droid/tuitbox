@@ -1,0 +1,29 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home';
+import { AboutComponent } from './pages/about/about';
+import { ContactComponent } from './pages/contact/contact';
+import { HowItWorksComponent } from './pages/how-it-works/how-it-works';
+import { PrivacySafetyComponent } from './pages/privacy-safety/privacy-safety';
+import { FamilyPolicyComponent } from './pages/family-policy/family-policy';
+import { ParentDashboardComponent } from './pages/parent-dashboard/parent-dashboard';
+import { AttendanceAlertsComponent } from './pages/attendance-alerts/attendance-alerts';
+import { GradeTrackingComponent } from './pages/grade-tracking/grade-tracking';
+import { FamilyLinkingComponent } from './pages/family-linking/family-linking';
+import { FeePaymentsComponent } from './pages/fee-payments/fee-payments';
+import { LoginComponent } from './pages/login/login';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'how-it-works', component: HowItWorksComponent },
+  { path: 'privacy-safety', component: PrivacySafetyComponent },
+  { path: 'family-data-policy', component: FamilyPolicyComponent },
+  { path: 'parent-dashboard', component: ParentDashboardComponent },
+  { path: 'attendance-alerts', component: AttendanceAlertsComponent },
+  { path: 'grade-tracking', component: GradeTrackingComponent },
+  { path: 'family-linking', component: FamilyLinkingComponent },
+  { path: 'fee-payments', component: FeePaymentsComponent },
+  { path: 'login', component: LoginComponent },
+  { path: '**', redirectTo: '' }
+];

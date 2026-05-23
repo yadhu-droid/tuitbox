@@ -1,0 +1,150 @@
+<div class="auth-page animate-fade-in">
+  <div class="auth-visual-spotlight"></div>
+
+  <!-- Hero Header -->
+  <section class="auth-hero">
+    <div class="auth-tag">PARENT ACCESS PORTAL</div>
+    <h1 class="auth-title">Welcome to <span class="text-gradient">TuitBox</span></h1>
+    <p class="auth-subtitle">
+      Access your child's real-time academic records, attendance forecasts, and tutor feedback instantly.
+    </p>
+  </section>
+
+  <!-- Centered Glassmorphic Form Card -->
+  <div class="auth-card glassmorphic">
+    <!-- Tab Controls -->
+    <div class="auth-tabs">
+      <button 
+        (click)="switchTab('login')" 
+        [class.active]="activeTab() === 'login'"
+        class="auth-tab-btn"
+      >
+        Sign In
+      </button>
+      <button 
+        (click)="switchTab('register')" 
+        [class.active]="activeTab() === 'register'"
+        class="auth-tab-btn"
+      >
+        Register Free
+      </button>
+    </div>
+
+    <!-- Alert Blocks -->
+    @if (errorMessage()) {
+      <div class="alert-box error animate-slide-up">
+        <span class="alert-icon">⚠️</span>
+        <p class="alert-text">{{ errorMessage() }}</p>
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="alert-box success animate-slide-up">
+        <span class="alert-icon">✔️</span>
+        <p class="alert-text">{{ successMessage() }}</p>
+      </div>
+    }
+
+    <!-- Forms -->
+    <form (submit)="onSubmit($event)" class="auth-form">
+      <!-- 1. Name Field (Only on Registration) -->
+      @if (activeTab() === 'register') {
+        <div class="form-field animate-slide-up">
+          <label for="reg-name" class="field-label">Your Name</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input 
+              id="reg-name"
+              type="text" 
+              placeholder="e.g. Priya Sharma"
+              [value]="name()"
+              (input)="updateField('name', $event)"
+              required
+              class="auth-input"
+            />
+          </div>
+        </div>
+      }
+
+      <!-- 2. Email Field -->
+      <div class="form-field">
+        <label for="auth-email" class="field-label">Email Address</label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉️</span>
+          <input 
+            id="auth-email"
+            type="email" 
+            placeholder="e.g. parent@example.com"
+            [value]="email()"
+            (input)="updateField('email', $event)"
+            required
+            class="auth-input"
+          />
+        </div>
+      </div>
+
+      <!-- 3. Password Field -->
+      <div class="form-field">
+        <label for="auth-password" class="field-label">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input 
+            id="auth-password"
+            type="password" 
+            placeholder="Enter secure password"
+            [value]="password()"
+            (input)="updateField('password', $event)"
+            required
+            class="auth-input"
+          />
+        </div>
+      </div>
+
+      <!-- 4. Family Code Field (Optional on Registration) -->
+      @if (activeTab() === 'register') {
+        <div class="form-field animate-slide-up">
+          <label for="reg-code" class="field-label">
+            Family Code <span class="label-optional">(Optional)</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input 
+              id="reg-code"
+              type="text" 
+              placeholder="e.g. STU-123456"
+              [value]="familyCode()"
+              (input)="updateField('familyCode', $event)"
+              class="auth-input"
+            />
+          </div>
+          <p class="field-help">If your tutor already shared a Family Code, enter it here to link your child instantly.</p>
+        </div>
+      }
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        [disabled]="submitting()" 
+        class="btn btn-primary w-full btn-submit"
+      >
+        @if (submitting()) {
+          <span class="spinner"></span>
+          <span>Please wait...</span>
+        } @else {
+          <span>
+            {{ activeTab() === 'login' ? 'Sign In as Parent' : 'Create Free Parent Account' }}
+          </span>
+        }
+      </button>
+    </form>
+
+    <!-- Footer Help Link -->
+    <div class="auth-card-footer">
+      @if (activeTab() === 'login') {
+        <p>Don't have a Family Code? <a routerLink="/how-it-works" class="auth-footer-link">Learn how it works</a></p>
+      } @else {
+        <p>By signing up, you agree to our <a routerLink="/privacy-safety" class="auth-footer-link">Privacy & Safety Policies</a></p>
+      }
+    </div>
+  </div>
+</div>
